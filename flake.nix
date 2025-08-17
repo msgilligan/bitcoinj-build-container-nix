@@ -38,6 +38,11 @@
             Cmd = [ "bash" ];
             WorkingDir = "/workspace";
           };
+          extraCommands = ''
+            # create /tmp with proper sticky permissions
+            mkdir -p tmp
+            chmod 1777 tmp
+          '';
         };
     };
 }
