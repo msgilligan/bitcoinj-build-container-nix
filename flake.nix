@@ -29,11 +29,13 @@
             pkgs.bashInteractive
             jdk
             gradle
+            pkgs.secp256k1
           ];
           config = {
             Env = [
               "JAVA_HOME=${jdk}/lib/openjdk"
               "PATH=${gradle}/bin:${jdk}/bin:/bin"
+              "LD_LIBRARY_PATH=${pkgs.secp256k1}/lib"
             ];
             Cmd = [ "bash" ];
             WorkingDir = "/workspace";
