@@ -2,7 +2,7 @@
   description = "Docker image with Gradle + JDK 25 toolchain for secp256k1-jdk reference builds";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixpkgs-jdk-ea/nixpkgs/jdk-ea-25";
   };
 
   outputs = { self, nixpkgs }:
@@ -16,20 +16,24 @@
       };
     in {
       packages.${system}.dockerImage =
+        let
+          jdk = pkgs.graalvmPackages.graalvm-oracle_25-ea;
+          gradle = (pkgs.gradle_9.override {
+                java = jdk;    # Run Gradle with this JDK
+          });
+        in
         pkgs.dockerTools.buildImage {
           name = "secp-jdk-nix-gradle-jdk-25";
           tag = "latest";
-          contents = with pkgs ; [
-            graalvmPackages.graalvm-oracle_25-ea
-            (gradle.override {   # Gradle runs using an internally-linked JDK
-                java = graalvmPackages.graalvm-oracle_25-ea; # Run Gradle with this JDK
-            })
-            bashInteractive
+          contents = [
+            pkgs.bashInteractive
+            jdk
+            gradle
           ];
           config = {
             Env = [
-              "JAVA_HOME=${pkgs.graalvmPackages.graalvm-oracle_25-ea}/lib/openjdk"
-              "PATH=${pkgs.gradle}/bin:${pkgs.graalvmPackages.graalvm-oracle_25-ea}/bin:/bin"
+              "JAVA_HOME=${jdk}/lib/openjdk"
+              "PATH=${gradle}/bin:${jdk}/bin:/bin"
             ];
             Cmd = [ "bash" ];
             WorkingDir = "/workspace";
