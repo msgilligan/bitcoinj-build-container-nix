@@ -1,0 +1,38 @@
+= bitcoinj secp256k1-jdk container reference build
+
+
+== Building the container
+
+. `nix build .#packages.aarch64-linux.dockerImage`
+. `docker image load < result`
+
+TODO:
+
+* Layered image build
+* `The contents parameter is deprecated. Change to copyToRoot...`
+* build both amd64 and arch64 images
+* publish images to Docker Hub (or other)
+* More documentation
+* Test with and document using Podman
+
+== Reference build
+
+From the `secp256k1-jdk` project root:
+
+[source]
+----
+docker run -it --rm \
+  -v $PWD:/project-root \
+  -w /project-root \
+  secp-jdk-nix-gradle-jdk-25:latest \
+  gradle -PjavaToolchainVersion=25 build run runEcdsa
+
+----
+
+TODO:
+
+* Export artifacts from the container
+* Verify reproducibility
+* More documentation
+* Test with and document using Podman
+
