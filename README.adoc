@@ -1,4 +1,4 @@
-= bitcoinj secp256k1-jdk container reference build
+= bitcoinj container reference build
 
 This project is a proof-of-concept for using Nix to build a Docker/Podman container that can be used to build secp256k1-jdk, bitcoinj, or similar projects.
 
@@ -28,7 +28,7 @@ TODO:
 
 == Using the container for a (reference) build
 
-From the `secp256k1-jdk` project root:
+From the `secp256k1-jdk` or `bitcoinj` project root:
 
 [source]
 ----
@@ -36,8 +36,7 @@ docker run -it --rm \
   -v $PWD:/project-root \
   -w /project-root \
   secp-jdk-nix-gradle-jdk-25:latest \
-  gradle build run runEcdsa
-
+  gradle build
 ----
 
 TODO:
