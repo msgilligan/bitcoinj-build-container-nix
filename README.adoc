@@ -9,6 +9,14 @@ The container contains a build JDK (currently GraalVM CE), Gradle, and the secp2
 . `nix build .#packages.aarch64-linux.dockerImage`
 . `docker image load < result`
 
+As the build is reproducible there is no timestamp in the output. You can get the config digest (Image ID) from the tarball with:
+
+----
+tar tf result | grep json$
+----
+
+You can use this hash to compare with the image ID/hash reported by Docker.
+
 TODO:
 
 * Layered image build
