@@ -2,22 +2,19 @@
   description = "Docker image with Gradle + JDK 25 toolchain for secp256k1-jdk reference builds";
 
   inputs = {
-    nixpkgs.url = "github:nixpkgs-jdk-ea/nixpkgs/jdk-ea-25";
+    nixpkgs.url = "github:NixOS/nixpkgs/release-25.11";
   };
 
   outputs = { self, nixpkgs }:
     let
       system = "aarch64-linux"; # change to xxx-linux if needed
-      allowedUnfree = [ "graalvm-oracle" ]; # list of allowed unfree packages
       pkgs = import nixpkgs {
         inherit system;
-        config.allowUnfreePredicate = pkg:
-          builtins.elem (pkgs.lib.getName pkg) allowedUnfree;
       };
     in {
       packages.${system}.dockerImage =
         let
-          jdk = pkgs.graalvmPackages.graalvm-oracle_25-ea;
+          jdk = pkgs.graalvmPackages.graalvm-ce;
           gradle = (pkgs.gradle_9.override {
                 java = jdk;    # Run Gradle with this JDK
           });
